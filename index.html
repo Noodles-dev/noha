@@ -18,7 +18,9 @@
  <div class="gate-card">
   <div class="monogram">♡</div><p class="eyebrow">A LITTLE SOMETHING, JUST FOR YOU</p>
   <h1>A little world,<br><em>made for one.</em></h1>
-  <p class="gate-copy">I made this little world from scratch, just for you. Almost two months of tiny details, love, and secret preparations went into it. I hope this year brings you health, happiness, and countless reasons to smile. ♡</p>
+  <p class="gate-copy">Something special has been quietly coming together for almost two months...
+
+Every little detail has a story, and every piece was made especially for you.</p>
   <form class="name-form" id="nameForm"><label for="fullName">If this little world is yours, tell me your full name.</label>
    <input id="fullName" type="text" placeholder="Enter your first and last name" autocomplete="name" maxlength="70" required>
    <p class="form-error" id="formError" aria-live="polite"></p>
@@ -61,7 +63,7 @@ const ALLOWED_NAME = "noha mohamed";
 
 function cleanName(value){return value.trim().replace(/\s+/g,' ').normalize('NFC').toLocaleLowerCase();}
 $(function(){
- $('#nameForm').on('submit',function(e){e.preventDefault();const entered=$('#fullName').val();if(cleanName(entered)===cleanName(ALLOWED_NAME)&&ALLOWED_NAME!=="PUT HER FULL NAME HERE"){$('#formError').text('');$('#welcomeName').text(entered.trim().replace(/\s+/g,' '));$('.her-name').text(entered.trim().replace(/\s+/g,' '));$('#gate').fadeOut(650,function(){$('#site').removeClass('is-hidden').hide().fadeIn(850);$('html,body').scrollTop(0);revealVisible();});startPetals();}else{$('#formError').text(ALLOWED_NAME==="PUT HER FULL NAME HERE"?'Add her name in the PERSONALIZE HER NAME HERE section first.':'Hmm… this little world is not for that name. Try again ♡');$('#fullName').val('').trigger('focus');}});
+ $('#nameForm').on('submit',function(e){e.preventDefault();const entered=$('#fullName').val();if(cleanName(entered)===cleanName(ALLOWED_NAME)&&ALLOWED_NAME!=="PUT HER FULL NAME HERE"){$('#formError').text('');$('#welcomeName').text(entered.trim().replace(/\s+/g,' '));$('.her-name').text(entered.trim().replace(/\s+/g,' '));$('#gate').fadeOut(650,function(){$('#site').removeClass('is-hidden').hide().fadeIn(850);$('html,body').scrollTop(0);revealVisible();});startPetals();}else{$('#formError').text(ALLOWED_NAME==="PUT HER FULL NAME HERE"?'Add her name in the PERSONALIZE HER NAME HERE section first.':'Hmm… this little world is not meant for you, it was made for one person only ');$('#fullName').val('').trigger('focus');}});
  $('#cakeButton').on('click',function(){const $btn=$(this);if($btn.data('stage')!==1){$('.flame').addClass('off');$btn.data('stage',1).text('يلا كلي الكيكة 🍰');$('#cakeMessage').text('يلا كلي الكيكة، معمولة خصيصاا علشانك بسسس! 🍰♡♡');heartBurst(18);return;}$('#cake').addClass('cake-gone');$btn.prop('disabled',true).text('بالهنااا بالهناااا');$('#cakeMessage').text('');heartBurst(35);setTimeout(()=>{$('.cake-area').append('<div style="position:absolute;bottom:75px;font-family:Playfair Display,serif;font-size:24px;color:#c77d91;animation:fadeIn 1s">Sweetest girl ever ♡</div>')},450);});
  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){$(entry.target).addClass('visible');observer.unobserve(entry.target)}}),{threshold:.12});$('.reveal').each(function(){observer.observe(this)});
 });
